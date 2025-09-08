@@ -1,0 +1,22 @@
+image: node:latest
+
+pipelines:
+  default:
+    - step:
+        script:
+          - echo "This step runs for all branches except those specified explicitly."
+
+  branches:
+    main:
+      - step:
+          name: Build and Deploy to Main
+          deployment: production
+          caches:
+            - node
+          script:
+            - SSH_USER=ubuntu            
+            - SSH_HOST=ec2-16-16-145-151.eu-north-1.compute.amazonaws.com
+            - PROJECT_DIR=/home/ubuntu/be 
+            - ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "rm -rf /home/ubuntu/be/*"
+            - scp -o StrictHostKeyChecking=no -r ./* $SSH_USER@$SSH_HOST:$PROJECT_DIR
+            - ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "source ~/.nvm/nvm.sh && cd /home/ubuntu/be && npm install && npm run prod && pm2 restart octa || pm2 start npm --name octa -- run start:prod"

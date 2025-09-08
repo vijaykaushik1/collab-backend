@@ -1,0 +1,30 @@
+{
+    "compilerOptions": {
+      "module": "commonjs",
+      "esModuleInterop": true,
+      "target": "es6",
+      "noImplicitAny": true,
+      "moduleResolution": "node",
+      "ignoreDeprecations": "6.0",
+      "sourceMap": true,
+      "outDir": "dist",
+      "baseUrl": ".",
+      "rootDir": "src",
+      "experimentalDecorators": true,
+      "emitDecoratorMetadata": true,
+      "useDefineForClassFields": true,
+      "paths": {
+        "*": [
+          "node_modules/*"
+        ],
+      },
+      "lib": [
+        "es2015", "es5", "es6", "es2017", "es2018", "dom"
+      ],
+      "resolveJsonModule": true,
+    },
+    "include": [
+      "src/**/*"
+    ],
+    "typeRoots": ["./node_modules/@types", "./src/types"]
+  }
