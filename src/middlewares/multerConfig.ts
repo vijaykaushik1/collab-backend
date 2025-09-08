@@ -69,23 +69,6 @@ const storage = multer.diskStorage({
   },
 });
 
-// Check file type
-// function checkFileType(
-//   file: Express.Multer.File,
-//   cb: multer.FileFilterCallback
-// ) {
-//   const filetypes = /xlsx|xls|pdf|csv/;
-//   const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
-
-//   const mimetype = file.mimetype === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
-//     file.mimetype === 'application/vnd.ms-excel' || filetypes.test(file.mimetype);
-
-//   if (mimetype && extname) {
-//     return cb(null, true);
-//   } else {
-//     cb(new Error("CSV only!"));
-//   }
-// }
 
 function checkFileType(
   file: Express.Multer.File | undefined,
